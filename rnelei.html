@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta nam="viewport" content="width=device-width,initial-scale=1.0">
+    <title>一个网页</title>
+    <style>
+        :root{
+            --like-color:lightpink;
+            --usual-color:white;
+            --may-size:50px;
+        }
+        body{
+            background-color:lightblue;
+        }
+        div.b{
+            text-align:center;
+            background-color:#333;
+            color:var(--usual-color);
+            padding:20px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        div.n{
+            text-align:center;
+            padding:20px;
+            max-width: 750px;
+            margin:0 auto;
+            background-color:var(--usual-color);
+            border-radius: 10px;
+            box-shadow: rgba(0,0,0,0.1);
+            margin-top:20px;
+        }
+        div.d{
+            display: flex;
+            gap:20px
+        }
+        div.d a{
+            color:var(--usual-color);
+            text-decoration:none;
+            padding:8px 16px;
+            border-radius:5px;
+            transition-duration:0.3s;
+        }
+
+        div.d a:hover{
+            background-color:#555;
+        }
+        div.cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+            gap:20px;
+        }
+        div.card{
+            flex:1;
+            background-color: var(--like-color);
+            padding:20px;
+            border-radius: 10px;
+            text-align: centerf;
+        }
+        div.card:hover{
+            transform: translateY(-5px);
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+        div.developer{
+            background-color:var(--usual-color);
+            border-radius:10px;
+            max-width: 300px;
+            display:flex;
+            margin:0 auto;
+            margin-top:var(--may-size);
+        }
+        div.developer a{
+            text-decoration:none;
+            transition-duration: 0.3s;
+            padding:8px 16px;
+            border-radius:10px;
+        }
+        div.developer a:hover{
+            background-color: var(--like-color);
+        }
+        #showBtn{
+            display: block;
+            padding:10px 20px;
+            background-color:var(--like-color);
+            border:none;
+            border-radius:5px;
+            cursor: pointer;
+            margin:20px;
+            margin:40px auto;
+            font-size:20px;
+            transition:all 0.3s ease;
+        }
+        #showBtn:hover{
+            background-color:pink;
+            transform: scale(1.05);
+            
+        }
+        #popup{
+            display: none;
+            position:fixed;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            z-index:1000;
+            animation: swing 2s infinite;
+        }
+        #popup img{
+            width:300px;
+            height:300px;
+            border-radius:10px;
+            box-shadow:rgba(0,0,0,0.3);
+        }
+        #closeBtn{
+            position:absolute;
+            top:-10px;
+            right:-10px;
+            width:30px;
+            height:30px;
+            background-color:#e74c3c;
+            color:var(--usual-color);
+            border:none;
+            border-radius: 50%;
+            font-size:20px;
+            line-height:30px;
+            text-align: center;
+            cursor:pointer;
+            z-index:10;
+            transition:all 0.3s ease;
+        }
+        #closeBtn:hover{
+            transform: scale(1.2);
+            background-color:#c0392b;
+        }
+        @keyframes swing{
+            0%{transform: translate(-50%,-50%) rotate(0deg);}
+            25%{transform: translate(-50%,-50%) rotate(5deg);}
+            50%{transform: translate(-50%,-50%) rotate(0deg);}
+            75%{transform: translate(-50%,-50%) rotate(-5deg);}
+            100%{transform: translate(-50%,-50%) rotate(0deg);}
+        }
+        #shareBtn{
+            position: fixed;
+            top:150px;
+            right:20px;
+            padding:10px 20px;
+            background-color:#3498db;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            transition:all 0.3s initial;
+        }
+    </style>
+</head>
+<body>
+    <div class="b">
+        <h1 >看到变猫娘，喵~</h1>
+        <div class="d">
+            <a href="https://space.bilibili.com/3546917023779734" target="_blank">一键前往猫娘的主页</a>
+            <a href="https://space.bilibili.com/3546917023779734" target="_blank">点了变猫娘</a>
+            <a href="https://space.bilibili.com/3546917023779734" target="_blank">去主页变猫娘</a>
+        </div>
+    </div>
+    <div class="n">
+        <h2>给我变猫娘</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>步骤一</h3>
+                <p>承认自己是小猫娘，不然你就是傲娇小猫娘，喵~</p>
+            </div>
+            <div class="card">
+                <h3>步骤二</h3>
+                <p>向所有人说自己是猫娘，不然你就是雌小鬼猫娘，喵~</p>
+            </div>
+            <div class="card">
+                <h3>步骤三</h3>
+                <p>赶紧转发给下一个人，虽然这并不能让你变回去，但是可以让更多的人变成猫娘，不然你就是杂鱼小猫娘，喵~</p>
+            </div>
+            
+        </div>
+        
+    </div>
+    <button id="showBtn" >我是猫娘</button>
+    <button id="shareBtn" >让更多的人变成猫娘</button>
+    <div id="popup">
+        <img src="https://upload-bbs.miyoushe.com/upload/2023/05/14/296250048/0634dca61682c40ca9ef6f20039d4fd0_2961787419268352954.png?x-oss-process=image/resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png" alt="我的图片">
+        
+        <button id="closeBtn">×</button>
+    </div>
+    <div class="developer">
+        <a  id="myLink" href="https://space.bilibili.com/3546917023779734" target="_blank">这个无比正常的网页的创作者————亚欧板块飞到月球上炸了已经在114514年前变成猫娘了，喵~</a>
+    </div>
+    <script>
+        document.getElementById('showBtn').onclick=function(){
+            document.getElementById('popup').style.display='block';
+            document.documentElement.style.setProperty('--may-size','200px');
+            document.getElementById('myLink').innerText='别再当欧尼酱了';
+            document.getElementById('myLink').href='https://www.bilibili.com/video/BV1usv8BHEsn/?spm_id_from=333.337.search-card.all.click&vd_source=ab1d5a2c569704b6a3c46e453360a5f5';
+        };
+        document.getElementById('closeBtn').onclick=function(){
+            document.getElementById('popup').style.display='none';
+            document.documentElement.style.setProperty('--may-size','50px');
+            document.getElementById('myLink').innerText='这个无比正常的网页的创作者————亚欧板块飞到月球上炸了已经在114514年前变成猫娘了，喵~';
+            document.getElementById('myLink').href='https://space.bilibili.com/3546917023779734';
+        };
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+                console.log('分享成功');
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    console.log('分享失败', error);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
